@@ -1,0 +1,4 @@
+Flask==3.0.3
+openai==1.76.0
+supabase==2.15.1
+python-dotenv==1.0.1

@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Smart Daily Standup Bot</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+  <main class="layout">
+    <section class="panel">
+      <div class="panel-header">
+        <p class="eyebrow">AI Standup Helper</p>
+        <h1>Smart Daily Standup Bot</h1>
+        <p class="subtext">Write your update. The AI cleans it up, saves it, and shows it in your history feed.</p>
+      </div>
+
+      <form id="standup-form" class="standup-form">
+        <label>
+          What did you do?
+          <textarea id="did" name="did" rows="4" placeholder="Finished the API routes and fixed the login bug." required></textarea>
+        </label>
+
+        <label>
+          What will you do next?
+          <textarea id="will_do" name="will_do" rows="4" placeholder="Start the Supabase integration and test the save flow." required></textarea>
+        </label>
+
+        <label>
+          Any blockers?
+          <textarea id="blockers" name="blockers" rows="3" placeholder="Waiting on access, review, or no blockers."></textarea>
+        </label>
+
+        <div class="form-actions">
+          <button type="submit" id="submit-button">Generate and Save</button>
+          <p id="status-message" class="status-message"></p>
+        </div>
+      </form>
+    </section>
+
+    <section class="panel history-panel">
+      <div class="panel-header">
+        <p class="eyebrow">History</p>
+        <h2>Saved Standups</h2>
+      </div>
+      <div id="history-feed" class="history-feed"></div>
+    </section>
+  </main>
+
+  <template id="history-item-template">
+    <article class="history-item">
+      <div class="history-meta">
+        <span class="history-date"></span>
+      </div>
+      <h3>Structured Summary</h3>
+      <p class="summary"></p>
+      <dl class="summary-grid">
+        <div>
+          <dt>Did</dt>
+          <dd class="did"></dd>
+        </div>
+        <div>
+          <dt>Will Do</dt>
+          <dd class="will-do"></dd>
+        </div>
+        <div>
+          <dt>Blockers</dt>
+          <dd class="blockers"></dd>
+        </div>
+      </dl>
+    </article>
+  </template>
+
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
